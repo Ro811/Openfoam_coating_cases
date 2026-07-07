@@ -85,7 +85,7 @@ PIMPLE
 {
     transonic       no;
     nCorrectors     2;
-    nNonOrthogonalCorrectors 0;
+    nNonOrthogonalCorrectors 1;
     momentumPredictor yes;
 }
 

@@ -13,7 +13,7 @@
 **/postProcessing/
 **/.foam
 **/.OpenFOAM
-**/.sprayFoam
+**/log.sprayFoam
 
 # Python/MATLAB post-processing leftovers
 __pycache__/

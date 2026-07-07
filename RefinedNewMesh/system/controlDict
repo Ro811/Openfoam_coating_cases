@@ -18,7 +18,7 @@ application     sprayFoam;
 
 startFrom       startTime;
 
-startTime       2.5;
+startTime       0;
 
 stopAt          endTime;
 
