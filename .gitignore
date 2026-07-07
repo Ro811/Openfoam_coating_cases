@@ -1,0 +1,23 @@
+# OpenFOAM time directories (results)
+[0-9]*/
+[0-9]*.[0-9]*/
+-[0-9]*/
+
+# Except the initial conditions folder
+!0/
+!0.orig/
+
+# Dynamic mesh and processing data
+*/constant/polyMesh/
+*/processor*/
+*/postProcessing/
+*/.foam
+*/.OpenFOAM
+
+# Python/MATLAB post-processing leftovers
+__pycache__/
+*.log
+
+# Submodel compilation artifacts
+lnInclude/
+Make/linux64*/

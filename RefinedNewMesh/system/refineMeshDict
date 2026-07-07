@@ -1,0 +1,51 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      topoSetDict;
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// 1. Specify the name of the cellSet you generated via topoSetDict
+set sprayZone;
+
+// 2. Define the coordinate system (global, patchLocal, or fieldBased)
+coordinateSystem global;
+
+// 3. Define the principal direction vectors relative to your coordinate system
+globalCoeffs
+{
+    tan1    (1 0 0);
+    tan2    (0 1 0);
+}
+
+// 4. Specify WHICH directions to cut. 
+// "normal" is calculated automatically as the cross product of tan1 and tan2 (Z axis).
+// If you remove a direction, the cell will not be split along that axis (e.g., 2D cutting).
+directions
+(
+    tan1
+    tan2
+    normal
+);
+
+// 5. Choose the topological cutting method
+// useHexTopology cut: Splits a single hex cell evenly into 8 smaller hex cells (or 4 in 2D)
+useHexTopology  true; 
+
+// geometricCut: Cuts directly across lines, risking non-hex shapes if your mesh is complex
+geometricCut    false;
+
+// 6. Write out the new mesh data to a new time directory (true) or overwrite (false)
+writeMesh       true;
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //

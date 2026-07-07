@@ -1,0 +1,54 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p;
+}
+// ************************************************************************* //
+
+dimensions          [1 -1 -2 0 0 0 0];
+
+internalField       uniform 101325;
+
+boundaryField
+{
+    walls
+    {
+        type            zeroGradient;
+    }
+
+    // inlet
+    // {
+    //     type           totalPressure;
+    //     p0 uniform 101325;
+    // }
+
+    inlet
+    {
+    type            uniformDensityHydrostaticPressure;
+    rho             1.17939;          // Ambient air density (kg/m3)
+    pRefValue       101325;       // Reference pressure at the reference height (Pa)
+    pRefPoint       (0 0 0);      // Coordinates where pRefValue is true (e.g., ground level)
+    value           uniform 101325; // Initial fallback value
+    }
+
+    outlet
+    {
+    type            uniformDensityHydrostaticPressure;
+    rho             1.17939;          // Ambient air density (kg/m3)
+    pRefValue       101325;       // Reference pressure at the reference height (Pa)
+    pRefPoint       (0 0 0);      // Coordinates where pRefValue is true (e.g., ground level)
+    value           uniform 101325; // Initial fallback value
+}
+}
+
+
+// ************************************************************************* //
