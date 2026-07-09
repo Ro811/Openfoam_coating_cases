@@ -94,6 +94,7 @@ subModels
             parcelBasisType mass;
             injectionMethod arc;
             flowType        pressureDrivenVelocity;
+            distributionType tapered;
             outerDiameter   1.97e-3;
             Pinj            constant 3e5; 
             innerDiameter   0;
