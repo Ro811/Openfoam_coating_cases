@@ -1,0 +1,75 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile { version 2.0; format ascii; class dictionary; object snappyHexMeshDict; }
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+castellatedMesh true;
+mergeTolerance 1E-6;
+
+
+snap            true;
+addLayers       false;
+geometry
+{
+    sprayZone
+    {
+        type searchableBox;
+        min ( -2.5 0 -0.05 );
+        max ( 2.5 2.5 0.05 );
+    }
+};
+
+castellatedMeshControls
+{
+    maxLocalCells 10000000;
+    maxGlobalCells 20000000;
+    minRefinementCells 0;
+        
+    // CRITICAL: Controls buffer layers. 
+    // Adds 3 grid rows of padding between 5cm and 2.5cm levels
+    nCellsBetweenLevels 3; 
+
+    // Resolve structural details cleanly near surfaces if you have any
+    features ();
+
+    refinementSurfaces {};
+    resolveFeatureAngle 30;
+
+    refinementRegions
+    {
+        sprayZone
+        {
+            mode   distance;
+            // Ordered nearest-first. Gives snappy ample, grid-aligned 
+            // physical space to transition without truncating the grid.
+            levels ((0.05 2) (0.15 1)); 
+        }
+    }
+
+    locationInMesh (0.01 0.01 0.01); 
+    
+    allowFreeStandingZoneFaces false;
+}
+
+snapControls {
+    nSmoothPatch 3;
+    nSolveIter 30;
+    tolerance 4.0;
+    nRelaxIter 5;
+}
+addLayersControls {}
+meshQualityControls {
+    maxNonOrtho 65;
+    maxBoundarySkewness 20;
+    maxInternalSkewness 4;
+    maxConcave 180;
+    minVol -1e30;
+    minTetQuality -1e30;
+    minArea -1e30;
+    minTwist 0;
+    minDeterminant 0;
+    minFaceWeight 0;
+    minVolRatio 0;
+    minTriangleTwist 0;
+    errorReduction 0.75;
+    nSmoothScale 4;
+}

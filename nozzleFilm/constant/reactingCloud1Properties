@@ -20,7 +20,7 @@ solution
     coupled         yes;
     transient       yes;
     cellValueSourceCorrection yes;
-    maxCo           0.3;
+    maxCo           0.1;
 
     sourceTerms
     {
@@ -86,22 +86,31 @@ subModels
         {
             type            FlatFanNozzle;
             SOI             0;
-            massTotal       9.81e-2;
+            massTotal       1.33e-2;                    // Change for coating
             parcelBasisType mass;
             injectionMethod arc;
             flowType        pressureDrivenVelocity;
             distributionType tapered;
-            outerDiameter   1.97e-3;
+            outerDiameter   1e-3;
             Pinj            constant 3e5; 
             innerDiameter   0;
-            duration        5.0;
-            sigmaG          72.0e-3;
-            rhoG            1.184;
-            rhoL            997.56;
-            position        (0 0.7993 0);
+            duration        1;
+            sigmaG          72.0e-3;                    // Change for coating
+            rhoG            1.184;                      
+            rhoL            997.56;                     // Change for coating
+            //position        (0 0.7993 0);
+            position
+            {
+                type            table;
+                values
+                (
+                    (0.0    (0.0 0.3 0.0)) // Start position
+                    (1.0    (0.0 0.3 0.0)) // End position
+                );
+            }
             direction       (0 -1 0);
             fanDirection    (-1 0 0);
-            parcelsPerSecond 250000;
+            parcelsPerSecond 100000;
             flowRateProfile constant 1;
 
             Cd              constant 0.9;
@@ -116,9 +125,9 @@ subModels
 
                 RosinRammlerDistribution
                 {
-                    minValue        10e-06;
+                    minValue        20e-06;
                     maxValue        600e-6;
-                    lambda          290e-6;
+                    lambda          260e-6;
                     n               2.47;
                 }
             }
@@ -147,14 +156,14 @@ subModels
 
     standardWallInteractionCoeffs
     {
-        type            rebound;
+        type            stick;
     }
 
     liquidEvaporationCoeffs
     {
         enthalpyTransfer enthalpyDifference;
 
-        activeLiquids    ( H2O );
+        activeLiquids    ( H2O );                   // Change for coating
     }
 
     RanzMarshallCoeffs

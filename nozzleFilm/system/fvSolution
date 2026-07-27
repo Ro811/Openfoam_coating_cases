@@ -70,6 +70,7 @@ solvers
 
 PIMPLE
 {
+    solvePrimaryRegion  yes;             // Switch for flow solving. Turn off for evaporation.
     nCorrectors     2;
     nNonOrthogonalCorrectors 0;
     momentumPredictor yes;

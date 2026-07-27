@@ -27,26 +27,26 @@ thermoSingleLayerCoeffs
     liquidCoeffs
     {
         useReferenceValues no;
-        liquid      H2O;
+        liquid      H2O;                                            // Change for coating
     }
 
     filmViscosityModel liquid;
 
-    deltaWet    1e-4;
+    deltaWet    1e-6;
 
-    hydrophilic no;
+    hydrophilic no;                                                 // Spreads on glass (wettability)
 
     radiationModel  none;
 
     turbulence  laminar;
     laminarCoeffs
     {
-        Cf          0.005;
+        Cf          0.001;
     }
 
     upperSurfaceModels
     {
-        heatTransferModel mappedConvectiveHeatTransfer;
+        heatTransferModel mappedConvectiveHeatTransfer;             // May need to change for drying simulation
     }
 
     lowerSurfaceModels
@@ -54,28 +54,28 @@ thermoSingleLayerCoeffs
         heatTransferModel constant;
         constantCoeffs
         {
-            c0              50;
+            c0              50;                                     // Change based on glass    
         }
     }
 
     forces
     (
-        distributionContactAngle
+        distributionContactAngle                                    // Change to single contact angle force
     );
 
     distributionContactAngleCoeffs
     {
-        Ccf             0.085;
+        Ccf             1;
 
         distribution
         {
             type            normal;
             normalDistribution
             {
-                minValue        50;
-                maxValue        100;
-                mu              75;
-                sigma           100;
+                minValue        35;
+                maxValue        35;
+                mu              35;
+                sigma           10;
             }
         }
 
@@ -84,37 +84,15 @@ thermoSingleLayerCoeffs
 
     injectionModels
     (
-        drippingInjection
     );
-
-
-    drippingInjectionCoeffs
-    {
-        cloud        reactingCloud1;
-        deltaStable  0;
-
-        particlesPerParcel 100.0;
-
-        parcelDistribution
-        {
-            type         RosinRammler;
-            RosinRammlerDistribution
-            {
-                minValue        5e-04;
-                maxValue        0.0012;
-                lambda          7.5e-05;
-                n               0.5;
-            }
-        }
-    }
 
     phaseChangeModel standardPhaseChange;
 
-    standardPhaseChangeCoeffs
+    standardPhaseChangeCoeffs                       // Update based on the coating boiling
     {
-        Tb              373;
-        deltaMin        1e-8;
-        L               1.0;
+        Tb              373;                        // Boiling point
+        deltaMin        1e-8;                       // Min film height to activate
+        L               1.0;                        // Length scale
     }
 }
 

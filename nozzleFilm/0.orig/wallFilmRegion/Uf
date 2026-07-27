@@ -30,13 +30,17 @@ boundaryField
     // mapped boundaries
     "(region0_to.*)"
     {
-        type            slip;
+        type            noSlip;
     }
 
     // floor sides
     walls
     {
         type            noSlip;
+    }
+    inlet
+    {
+        type            zeroGradient;
     }
 }
 
