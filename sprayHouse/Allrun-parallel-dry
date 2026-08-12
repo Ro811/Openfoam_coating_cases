@@ -1,0 +1,16 @@
+#!/bin/sh
+cd "${0%/*}" || exit                                # Run from this directory
+. ${WM_PROJECT_DIR:?}/bin/tools/RunFunctions        # Tutorial run functions
+#------------------------------------------------------------------------------
+
+
+# Copy sim 2 settings (film solving)
+cp system/controlDict.sim2 system/controlDict
+cp system/fvSolution.sim2 system/fvSolution
+cp constant/reactingCloud1Properties.sim2 constant/reactingCloud1Properties
+
+runParallel $(getApplication)
+
+runApplication -s wallFilmRegion reconstructPar -region wallFilmRegion
+
+#------------------------------------------------------------------------------

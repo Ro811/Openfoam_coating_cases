@@ -1,0 +1,92 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      topoSetDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+
+actions
+(
+    // 1. Create a temporary faceSet containing faces inside your targeted coordinates
+    {
+        name    localFilmFaces;
+        type    faceSet;
+        action  new;
+        source  boxToFace;
+        box     (0.01847759065022575 -0.1989953848298467  0.57) (0.4804173569058691 -0.007653668647301802 0.74); // Change to your target min/max coordinates
+    }
+
+    // 2. Filter the temporary set to keep ONLY faces that belong to the wallFilm patch
+    {
+        name    localFilmFaces;
+        type    faceSet;
+        action  subset;
+        source  patchToFace;
+        patch   wallFilm;
+    }
+
+    // 3. Convert your finalized localized faceSet into your final faceZoneSet
+    {
+        name    floorFaces;
+        type    faceZoneSet;
+        action  new;
+        source  setToFaceZone;
+        faceSet     localFilmFaces;
+    }
+);
+
+
+// actions
+// (
+//     {
+//         name    c0;
+//         type    cellSet;
+//         action  clear;
+//     }
+//     {
+//         name    c0;
+//         type    cellSet;
+//         action  invert;
+//     }
+//     {
+//         name    c0;
+//         type    cellSet;
+//         action  subtract;
+//         source  boxToCell;
+//         box     (0.4 0.1 0.1) (0.6 0.3 0.3);
+//     }
+//     {
+//         name    c0;
+//         type    cellSet;
+//         action  subtract;
+//         source  boxToCell;
+//         box     (0.4 0.1 0.4) (0.6 0.3 0.6);
+//     }
+//     {
+//         name    c0;
+//         type    cellSet;
+//         action  subtract;
+//         source  boxToCell;
+//         box     (0.4 0.4 0.1) (0.6 0.6 0.3);
+//     }
+//     {
+//         name    c0;
+//         type    cellSet;
+//         action  subtract;
+//         source  boxToCell;
+//         box     (0.4 0.4 0.4) (0.6 0.6 0.6);
+//     }
+// );
+
+
+// ************************************************************************* //

@@ -1,0 +1,62 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    arch        "LSB;label=32;scalar=64";
+    class       dictionary;
+    location    "5/uniform/lagrangian/reactingCloud1";
+    object      reactingCloud1OutputProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+injectionModel
+{
+    model1
+    {
+        volumeTotal     2;
+        massInjected    0.0266;
+        nInjections     3292;
+        parcelsAddedTotal 199191;
+        timeStep0       5;
+        t0              1.999989991;
+    }
+}
+
+surfaceFilmModel
+{
+    thermoSurfaceFilm
+    {
+        nParcelsTransferred 47358;
+        nParcelsInjected 0;
+        massTransferred 0.004959627621;
+        nParcelsSplashed 14662;
+    }
+}
+
+patchInteractionModel
+{
+    escapedParcels  0;
+    escapedMass     0;
+    standardWallInteraction
+    {
+        nEscape         3 ( 1 ( 137150 ) 1 ( 26615 ) 1 ( 0 ) );
+        massEscape      3 ( 1 ( 0.01681042817 ) 1 ( 0.003371530394 ) 1 ( 0 ) );
+        nStick          3 ( 1 ( 0 ) 1 ( 0 ) 1 ( 0 ) );
+        massStick       3 ( 1 ( 0 ) 1 ( 0 ) 1 ( 0 ) );
+    }
+}
+
+phaseChangeModel
+{
+    mass            0.001458411916;
+}
+
+
+// ************************************************************************* //
