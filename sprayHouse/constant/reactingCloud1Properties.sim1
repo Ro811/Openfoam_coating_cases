@@ -126,10 +126,11 @@ subModels
 
                 massRosinRammlerDistribution
                 {
-                    minValue        20e-06;
-                    maxValue        450e-6;
-                    d               260e-6;
+                    minValue        40e-06;
+                    maxValue        500e-6;
+                    d               170.3e-6;
                     n               2.47;
+                    theta           0.53;
                 }
             }
 

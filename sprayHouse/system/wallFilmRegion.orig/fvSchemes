@@ -42,13 +42,14 @@ divSchemes
 
 laplacianSchemes
 {
-    default         none;
+    default         Gauss linear uncorrected;
     laplacian(sigmaf,deltaf) Gauss linear uncorrected;
     laplacian(deltaCoeff,deltaf) Gauss linear uncorrected;
 }
 
 snGradSchemes
 {
+    default    uncorrected;
     snGrad(p) uncorrected;
     snGrad(deltaf) uncorrected;
 }

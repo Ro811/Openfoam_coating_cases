@@ -30,7 +30,7 @@ thermoSingleLayerCoeffs
         liquid      H2O;                                            // Change for coating
     }
 
-    filmViscosityModel liquid;
+    filmViscosityModel kriegerDougherty;
 
     deltaWet    1e-6;
 
@@ -86,14 +86,43 @@ thermoSingleLayerCoeffs
     (
     );
 
-    phaseChangeModel standardPhaseChange;
+    phaseChangeModel waxSolventEvaporation; // Change for coating
 
-    standardPhaseChangeCoeffs                       // Update based on the coating boiling
+    kriegerDoughertyCoeffs // For now, the same as waxSolvent (change later)
+    {
+        muIntrinsic         2.5;
+
+        muSolvent
+        {
+            filmViscosityModel            constant;
+            constantCoeffs
+            {
+                mu0           0.001; // Change based on coating
+            }
+        }
+        
+        phiMax          0.64;
+
+
+    }
+
+    // standardPhaseChangeCoeffs                       // Update based on the coating boiling
+    // {
+    //     Tb              373;                        // Boiling point
+    //     deltaMin        1e-8;                       // Min film height to activate
+    //     L               1.0;                        // Length scale
+    //     YinfZero_       false;                       // No mass in primary region (for frozen flow)
+    // }
+
+    waxSolventEvaporationCoeffs
     {
         Tb              373;                        // Boiling point
-        deltaMin        1e-8;                       // Min film height to activate
+        deltaMin        1e-6;                       // Min film height to activate
         L               1.0;                        // Length scale
         YinfZero_       false;                       // No mass in primary region (for frozen flow)
+        Wwax            200;
+        Wsolvent        18;
+        activityCoeff   1;
     }
 }
 

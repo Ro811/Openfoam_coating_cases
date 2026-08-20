@@ -53,7 +53,23 @@ maxDeltaT       0.002;
 libs
 (
     "libmyLagrangianInjectionModelsReact.so"
+    "libmySurfaceViscosityModel.so"
 );
 
+
+functions
+{
+    logFilmDeltaRhoMax
+    {
+        type            fieldMinMax;
+        libs            (fieldFunctionObjects);
+        region          wallFilmRegion; // Forces execution on the film region
+        fields          (deltaf*rhof);
+        cache           true;
+        location        false;          // Keeps terminal output compact
+        writeControl    timeStep;       // Prints every single timestep
+        writeInterval   1;
+    }
+}
 
 // ************************************************************************* //

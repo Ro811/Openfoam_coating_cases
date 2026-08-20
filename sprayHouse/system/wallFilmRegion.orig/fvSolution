@@ -32,6 +32,14 @@ solvers
         relTol          0;
         maxIter         100;
     }
+    waxSolventEvaporation:Ysolvent
+    {
+        solver          smoothSolver;
+        smoother        GaussSeidel;
+        tolerance       1e-08;
+        relTol          0;
+        maxIter         5;
+    }
 }
 
 
