@@ -16,8 +16,8 @@ FoamFile
 
 solution
 {
-    active          false;
-    coupled         no;
+    active          true;
+    coupled         yes;
     transient       yes;
     cellValueSourceCorrection yes;
     maxCo           0.1;
@@ -61,7 +61,7 @@ constantProperties
     TMin            298.15;
     Cp0             4187;
 
-    constantVolume  false;
+    constantVolume  true;
 }
 
 subModels
@@ -86,7 +86,7 @@ subModels
         {
             type            FlatFanNozzle;
             SOI             0;
-            massTotal       2.66e-2;                    // Change for coating
+            massTotal       3.99e-2;                    // Change for coating
             parcelBasisType mass;
             injectionMethod arc;
             flowType        pressureDrivenVelocity;
@@ -94,7 +94,7 @@ subModels
             outerDiameter   1e-3;
             Pinj            constant 3e5; 
             innerDiameter   0;
-            duration        2;
+            duration        3;
             sigmaG          72.0e-3;                    // Change for coating
             rhoG            1.184;                      
             rhoL            997.56;                     // Change for coating
@@ -105,33 +105,43 @@ subModels
                 type            table;
                 values
                 (
-                    (0.0    (0.36 0.2488 0.3)) // Start position
-                    (3.0    (0.36 0.2488 0.9)) // End position
+                    (0.0    (0.374 0.2488 0.1)) // Start position
+                    (3.0    (0.374 0.2488 1.0)) // End position
                 );
             }
             direction       (-0.3826834323650898 -0.9238795325112867 0);
             fanDirection    (0.9238795325112867 -0.3826834323650898 0);
-            parcelsPerSecond 100000;
+            parcelsPerSecond 150000;
             flowRateProfile constant 1;
 
             Cd              constant 0.9;
 
             thetaInner      constant 0.0;
             thetaOuter      constant 55.0;
-            thetaFanDispersion constant 3.0;
+            thetaFanDispersion constant 6.0;
 
             sizeDistribution
             {
-                type        RosinRammler;
+                type        massRosinRammler;
 
-                RosinRammlerDistribution
+                massRosinRammlerDistribution
                 {
-                    minValue        20e-06;
-                    maxValue        600e-6;
-                    lambda          260e-6;
+                    minValue        40e-06;
+                    maxValue        500e-6;
+                    d               170.3e-6;
                     n               2.47;
+                    theta           0.53;
                 }
             }
+
+            // sizeDistribution
+            // {
+            //     type        fixedValue;
+            //     fixedValueDistribution
+            //     {
+            //         value           260e-6;                  
+            //     }
+            // }
         }
     }
 
@@ -155,24 +165,29 @@ subModels
 
     radiation       off;
 
-    localInteractionCoeffs
-    {
-        patches
+localInteractionCoeffs
+{
+    patches
+    (
+        walls
         {
-            walls
-            {
-                type escape;
-            }
-            wallFilm
-            {
-                type escape;
-            }
-            inlet
-            {
             type escape;
-            }
         }
-    }
+        wallFilm
+        {
+            type escape;
+        }
+        inlet
+        {
+            type escape;
+        }
+
+        region0_to_wallFilmRegion_floorFaces
+        {
+            type none;
+        }
+    );
+}
 
     liquidEvaporationCoeffs
     {

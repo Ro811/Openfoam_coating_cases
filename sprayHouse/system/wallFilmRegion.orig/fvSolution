@@ -32,7 +32,7 @@ solvers
         relTol          0;
         maxIter         100;
     }
-    waxSolventEvaporation:Ysolvent
+    coatingSolventEvaporation:Ysolvent
     {
         solver          smoothSolver;
         smoother        GaussSeidel;

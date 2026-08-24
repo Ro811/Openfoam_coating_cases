@@ -86,7 +86,7 @@ thermoSingleLayerCoeffs
     (
     );
 
-    phaseChangeModel waxSolventEvaporation; // Change for coating
+    phaseChangeModel coatingSolventEvaporation; // Change for coating
 
     kriegerDoughertyCoeffs // For now, the same as waxSolvent (change later)
     {
@@ -114,13 +114,12 @@ thermoSingleLayerCoeffs
     //     YinfZero_       false;                       // No mass in primary region (for frozen flow)
     // }
 
-    waxSolventEvaporationCoeffs
+    coatingSolventEvaporationCoeffs
     {
         Tb              373;                        // Boiling point
         deltaMin        1e-6;                       // Min film height to activate
         L               1.0;                        // Length scale
         YinfZero_       false;                       // No mass in primary region (for frozen flow)
-        Wwax            200;
         Wsolvent        18;
         activityCoeff   1;
     }

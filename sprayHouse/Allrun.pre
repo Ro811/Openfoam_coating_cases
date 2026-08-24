@@ -20,13 +20,13 @@ runApplication topoSet
 # Create the wall film region via extrusion
 runApplication extrudeToRegionMesh -overwrite
 
-cat << EOF > constant/wallFilmRegion/waxSolventEvaporation:Ysolvent0
+cat << EOF > constant/wallFilmRegion/coatingSolventEvaporation:Ysolvent0
 FoamFile
 {
     version     2.0;
     format      ascii;
     class       uniformDimensionedScalarField;
-    location    "constant/wallFilmRegion/waxSolventEvaporation";
+    location    "constant/wallFilmRegion/coatingSolventEvaporation";
     object      Ysolvent0;
 }
 

@@ -53,7 +53,7 @@ maxDeltaT       0.002;
 libs
 (
     "libmyLagrangianInjectionModelsReact.so"
-    "libmySurfaceViscosityModel.so"
+    "libmySubmodels.so"
 );
 
 
