@@ -39,10 +39,9 @@ boundaryField
     //     type            zeroGradient;
     // }
 
-    wallFilm
+    wallFilm 
     {
-        type            inletOutlet;
-        inletValue      uniform 0.0;
+        type            zeroGradient;
     }
 }
 
