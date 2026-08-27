@@ -11,7 +11,7 @@ FoamFile
     format      binary;
     arch        "LSB;label=32;scalar=64";
     class       volScalarField;
-    location    "5";
+    location    "4";
     object      Qdot;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
@@ -28,6 +28,11 @@ boundaryField
         value           uniform 0;
     }
     walls
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    inlet
     {
         type            calculated;
         value           uniform 0;

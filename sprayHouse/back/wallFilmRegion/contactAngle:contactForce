@@ -11,7 +11,7 @@ FoamFile
     format      binary;
     arch        "LSB;label=32;scalar=64";
     class       volVectorField;
-    location    "5/wallFilmRegion";
+    location    "4/wallFilmRegion";
     object      contactAngle:contactForce;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //

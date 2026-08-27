@@ -8,6 +8,7 @@ cd "${0%/*}" || exit                                # Run from this directory
 cp system/controlDict.sim2 system/controlDict
 cp system/fvSolution.sim2 system/fvSolution
 cp constant/reactingCloud1Properties.sim2 constant/reactingCloud1Properties
+cp constant/surfaceFilmProperties.sim2 constant/surfaceFilmProperties
 
 runParallel $(getApplication)
 

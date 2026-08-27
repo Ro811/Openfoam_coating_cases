@@ -90,7 +90,7 @@ thermoSingleLayerCoeffs
 
     kriegerDoughertyCoeffs // For now, the same as waxSolvent (change later)
     {
-        muIntrinsic         2.5;
+        muIntrinsic         5.01;
 
         muSolvent
         {
@@ -117,8 +117,8 @@ thermoSingleLayerCoeffs
     coatingSolventEvaporationCoeffs
     {
         Tb              373;                        // Boiling point
-        deltaMin        1e-6;                       // Min film height to activate
-        L               1.0;                        // Length scale
+        deltaMin        5e-6;                       // Min film height to activate
+        L               1.0;                        // Length scale (may change)
         YinfZero_       false;                       // No mass in primary region (for frozen flow)
         Wsolvent        18;
         activityCoeff   1;

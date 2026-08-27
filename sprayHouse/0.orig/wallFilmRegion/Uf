@@ -34,10 +34,12 @@ boundaryField
     }
 
     // floor sides
-    inlet
-    {
-        type            zeroGradient;
-    }
+
+    // inlet
+    // {
+    //     type            inletOutlet;
+    //     inletValue      uniform (0 0 0);
+    // }
 
     wallFilm
     {

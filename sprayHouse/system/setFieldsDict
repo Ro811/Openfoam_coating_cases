@@ -19,6 +19,11 @@ FoamFile
 defaultFieldValues
 (
     volVectorFieldValue U (0.1 0 0)
+    volScalarFieldValue T 298.15
+    volScalarFieldValue p 101325
+    volScalarFieldValue H2O 0
+    volScalarFieldValue N2  0.79
+    volScalarFieldValue O2 0.21
 );
 
 regions

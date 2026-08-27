@@ -11,18 +11,18 @@ FoamFile
     format      ascii;
     arch        "LSB;label=32;scalar=64";
     class       dictionary;
-    location    "5/uniform/regionModels/wallFilmRegion";
+    location    "4/uniform/regionModels/wallFilmRegion";
     object      wallFilmRegionOutputProperties;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-addedMassTotal  0.004959627621;
+addedMassTotal  0.004977207168;
 
 phaseChangeModel
 {
-    standardPhaseChange
+    coatingSolventEvaporation
     {
-        phaseChangeMass 2.47678355e-05;
+        phaseChangeMass 0;
     }
 }
 
@@ -33,7 +33,7 @@ injectionModelList
 
 transferModelList
 {
-    massTransferred 1 ( 2.476783551e-05 );
+    massTransferred 1 ( 0 );
 }
 
 

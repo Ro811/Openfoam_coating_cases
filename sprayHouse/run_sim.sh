@@ -10,11 +10,15 @@ echo "=== Running Spray Simulation ==="
 cp system/controlDict.sim1 system/controlDict
 cp system/fvSolution.sim1 system/fvSolution
 cp constant/reactingCloud1Properties.sim1 constant/reactingCloud1Properties
+cp constant/surfaceFilmProperties.sim1 constant/surfaceFilmProperties
 
 ./Allrun-parallel
+./calc_sol.sh
 rm -r log.*
 
 runParallel setFields -parallel
+rm log.setFields
+runParallel setFields -parallel -region wallFilmRegion
 
 echo "=== Running Drying Simulation ==="
 ./Allrun-parallel-dry

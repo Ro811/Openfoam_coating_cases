@@ -31,7 +31,7 @@ FoamFile
 }
 
 dimensions      [0 0 0 0 0 0 0];
-value           0.6; 
+value           0.6484; 
 EOF
 
 # Fine tuning of U and T boundary conditions

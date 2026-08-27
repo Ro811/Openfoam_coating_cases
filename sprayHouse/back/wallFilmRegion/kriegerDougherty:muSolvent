@@ -10,14 +10,31 @@ FoamFile
     version     2.0;
     format      binary;
     arch        "LSB;label=32;scalar=64";
-    class       scalarField;
-    location    "5/lagrangian/reactingCloud1";
-    object      T;
+    class       volScalarField;
+    location    "4/wallFilmRegion";
+    object      kriegerDougherty:muSolvent;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
+dimensions      [1 -1 -1 0 0 0 0];
 
-2
-(fffff¢r@fffff¢r@)
+internalField   uniform 0.001;
+
+boundaryField
+{
+    wallFilm
+    {
+        type            zeroGradient;
+    }
+    floorFaces_top
+    {
+        type            zeroGradient;
+    }
+    region0_to_wallFilmRegion_floorFaces
+    {
+        type            zeroGradient;
+    }
+}
+
 
 // ************************************************************************* //

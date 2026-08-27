@@ -11,7 +11,7 @@ FoamFile
     format      ascii;
     arch        "LSB;label=32;scalar=64";
     class       dictionary;
-    location    "5/uniform/lagrangian/reactingCloud1";
+    location    "4/uniform/lagrangian/reactingCloud1";
     object      reactingCloud1OutputProperties;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
@@ -20,12 +20,12 @@ injectionModel
 {
     model1
     {
-        volumeTotal     2;
-        massInjected    0.0266;
-        nInjections     3292;
-        parcelsAddedTotal 199191;
-        timeStep0       5;
-        t0              1.999989991;
+        volumeTotal     3;
+        massInjected    0.0399133;
+        nInjections     4000;
+        parcelsAddedTotal 448145;
+        timeStep0       4;
+        t0              3;
     }
 }
 
@@ -33,29 +33,29 @@ surfaceFilmModel
 {
     thermoSurfaceFilm
     {
-        nParcelsTransferred 47358;
+        nParcelsTransferred 56672;
         nParcelsInjected 0;
-        massTransferred 0.004959627621;
-        nParcelsSplashed 14662;
+        massTransferred 0.004977207168;
+        nParcelsSplashed 0;
     }
 }
 
 patchInteractionModel
 {
-    escapedParcels  0;
-    escapedMass     0;
-    standardWallInteraction
+    escapedParcels  65335;
+    escapedMass     0.005717562182;
+    localInteraction
     {
-        nEscape         3 ( 1 ( 137150 ) 1 ( 26615 ) 1 ( 0 ) );
-        massEscape      3 ( 1 ( 0.01681042817 ) 1 ( 0.003371530394 ) 1 ( 0 ) );
-        nStick          3 ( 1 ( 0 ) 1 ( 0 ) 1 ( 0 ) );
-        massStick       3 ( 1 ( 0 ) 1 ( 0 ) 1 ( 0 ) );
+        nEscape         4 ( 1 ( 2163 ) 1 ( 323964 ) 1 ( 65335 ) 1 ( 0 ) );
+        massEscape      4 ( 1 ( 0.0001895410699 ) 1 ( 0.02832464223 ) 1 ( 0.005717562181 ) 1 ( 0 ) );
+        nStick          4 ( 1 ( 0 ) 1 ( 0 ) 1 ( 0 ) 1 ( 0 ) );
+        massStick       4 ( 1 ( 0 ) 1 ( 0 ) 1 ( 0 ) 1 ( 0 ) );
     }
 }
 
 phaseChangeModel
 {
-    mass            0.001458411916;
+    mass            0.0007043473562;
 }
 
 

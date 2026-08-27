@@ -11,13 +11,13 @@ FoamFile
     format      binary;
     arch        "LSB;label=32;scalar=64";
     class       uniformDimensionedScalarField;
-    location    "5/uniform";
+    location    "4/uniform";
     object      cumulativeContErr;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 dimensions      [0 0 0 0 0 0 0];
-value           -2.637510326e-06;
+value           6.489242231e-06;
 
 
 

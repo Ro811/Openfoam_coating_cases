@@ -11,7 +11,7 @@ FoamFile
     format      ascii;
     arch        "LSB;label=32;scalar=64";
     class       dictionary;
-    location    "5/uniform/lagrangian/reactingCloud1";
+    location    "4/uniform/lagrangian/reactingCloud1";
     object      cloudProperties;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
@@ -20,22 +20,22 @@ geometry        coordinates;
 
 processor0
 {
-    particleCount   114498;
+    particleCount   136999;
 }
 
 processor1
 {
-    particleCount   9636;
+    particleCount   87497;
 }
 
 processor2
 {
-    particleCount   31886;
+    particleCount   136584;
 }
 
 processor3
 {
-    particleCount   57833;
+    particleCount   87065;
 }
 
 
