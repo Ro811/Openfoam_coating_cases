@@ -1,0 +1,44 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    arch        "LSB;label=32;scalar=64";
+    class       dictionary;
+    location    "4/uniform/functionObjects";
+    object      functionObjectProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+cdf7e925f5746741c316f5fbcf39ad0dfca90775
+{
+    logFilmDeltaRhoMax
+    {
+        scalar
+        {
+            min(deltaf*rhof) 0.07000661789956646;
+            max(deltaf*rhof) 0.1356640373419925;
+        }
+        label
+        {
+            min(deltaf*rhof)_cell 67;
+            min(deltaf*rhof)_processor 3;
+            max(deltaf*rhof)_cell 46;
+            max(deltaf*rhof)_processor 2;
+        }
+        vector
+        {
+            min(deltaf*rhof)_position ( 0.8938413996 -0.4173423459 1.155981308 );
+            max(deltaf*rhof)_position ( 0.5999062644000001 -0.2802828864 1.180841121 );
+        }
+    }
+}
+
+
+// ************************************************************************* //

@@ -1,0 +1,131 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      surfaceFilmProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+surfaceFilmModel thermoSingleLayer;
+
+region          wallFilmRegion;
+
+active          true;
+
+thermoSingleLayerCoeffs
+{
+    filmThermoModel liquid;
+
+    liquidCoeffs
+    {
+        useReferenceValues no;
+        liquid      H2O;                                            // Change for coating
+    }
+
+    filmViscosityModel kriegerDougherty;
+
+    deltaWet    1e-6;
+
+    hydrophilic no;                                                 // Spreads on glass (wettability)
+
+    radiationModel  none;
+
+    turbulence  laminar;
+    laminarCoeffs
+    {
+        Cf          0.001;
+    }
+
+    upperSurfaceModels
+    {
+        heatTransferModel mappedConvectiveHeatTransfer;             // May need to change for drying simulation
+    }
+
+    lowerSurfaceModels
+    {
+        heatTransferModel constant;
+        constantCoeffs
+        {
+            c0              10;                                     // Change based on glass    
+        }
+    }
+
+    forces
+    (
+        distributionContactAngle                                    // Change to single contact angle force
+    );
+
+    distributionContactAngleCoeffs
+    {
+        Ccf             1;
+
+        distribution
+        {
+            type            normal;
+            normalDistribution
+            {
+                minValue        35;
+                maxValue        35;
+                mu              35;
+                sigma           10;
+            }
+        }
+
+        zeroForcePatches ();
+    }
+
+    injectionModels
+    (
+    );
+
+    phaseChangeModel coatingSolventEvaporation; // Change for coating
+
+    kriegerDoughertyCoeffs // For now, the same as waxSolvent (change later)
+    {
+        muIntrinsic         5.01;
+
+        muSolvent
+        {
+            filmViscosityModel            constant;
+            constantCoeffs
+            {
+                mu0           0.001; // Change based on coating
+            }
+        }
+        
+        phiMax          0.64;
+
+
+    }
+
+    // standardPhaseChangeCoeffs                       // Update based on the coating boiling
+    // {
+    //     Tb              373;                        // Boiling point
+    //     deltaMin        1e-8;                       // Min film height to activate
+    //     L               1.0;                        // Length scale
+    //     YinfZero_       false;                       // No mass in primary region (for frozen flow)
+    // }
+
+    coatingSolventEvaporationCoeffs
+    {
+        Tb              373;                        // Boiling point
+        deltaMin        5e-6;                       // Min film height to activate
+        L               1.0;                        // Length scale
+        YinfZero_       false;                       // No mass in primary region (for frozen flow)
+        Wsolvent        18;
+        activityCoeff   1;
+        filmPlaneNormal (0.42261826174069944 0.9063077870366499 0); // Plane normal for film
+        filmPlaneCutoff 0.005;                       // Distance from plane where Y is calculated
+    }
+}
+
+
+// ************************************************************************* //

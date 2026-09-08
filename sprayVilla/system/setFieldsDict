@@ -1,0 +1,32 @@
+/*--------------------------------*- C++ -*----------------------------------*|
+
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Website:  www.openfoam.com                      |
+|   \\  /    A nd           | Version:  v2306                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      setFieldsDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+defaultFieldValues
+(
+    volVectorFieldValue U (0 0 0.1)
+    volScalarFieldValue T 298.15
+    volScalarFieldValue p 101325
+    volScalarFieldValue H2O 0
+    volScalarFieldValue N2  0.79
+    volScalarFieldValue O2 0.21
+);
+
+regions
+(
+
+);
