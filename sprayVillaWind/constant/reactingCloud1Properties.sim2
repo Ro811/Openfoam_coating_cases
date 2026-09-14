@@ -301,7 +301,7 @@ subModels
             {
                 type escape;
             }
-            inlet
+            outlet
             {
             type escape;
             }

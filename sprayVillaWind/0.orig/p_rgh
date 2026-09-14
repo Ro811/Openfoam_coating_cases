@@ -35,7 +35,7 @@ boundaryField
         type            fixedFluxPressure;
     }
 
-    inlet
+    outlet
     {
         type            fixedValue;
         value           uniform 101325;

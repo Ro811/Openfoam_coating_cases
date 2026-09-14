@@ -34,7 +34,7 @@ boundaryField
     }
 
     // floor sides
-    inlet
+    outlet
     {
         type            fixedValue;
         value           uniform 298.15;

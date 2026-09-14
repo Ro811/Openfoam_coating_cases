@@ -25,19 +25,13 @@ boundaryField
         type            calculated;
         value           uniform 1e-7;
     }
-    inlet
+    outlet
     {
         type            calculated;
         value           uniform 1e-7;
         inletValue      uniform 1e-7;
     }
     
-    inlet
-    {
-        type            calculated;
-        value           uniform 1e-7;
-        inletValue      uniform 1e-7;
-    }
     
     inflow
     {

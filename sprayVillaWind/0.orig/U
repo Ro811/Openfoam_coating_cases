@@ -47,7 +47,7 @@ boundaryField
 //        value           uniform (0 0 0);
     }
 
-    inlet
+    outlet
     {
         type            zeroGradient;
     }
@@ -55,7 +55,7 @@ boundaryField
     inflow
     {
         type            fixedValue;
-        value           uniform (0 0 1);
+        value           uniform (0 0 3);
     }
 }
 

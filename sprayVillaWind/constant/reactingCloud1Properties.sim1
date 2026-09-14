@@ -301,7 +301,7 @@ localInteractionCoeffs
         {
             type escape;
         }
-        inlet
+        outlet
         {
             type escape;
         }

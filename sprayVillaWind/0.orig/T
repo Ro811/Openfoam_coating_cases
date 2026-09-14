@@ -46,7 +46,7 @@ boundaryField
 //        value           uniform 300;
     }
 
-    inlet
+    outlet
     {
         type            inletOutlet;
         value           uniform 298.15;
