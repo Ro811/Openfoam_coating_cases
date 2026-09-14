@@ -1,0 +1,64 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 298.15;
+
+boundaryField
+{
+    walls
+    {
+        type            fixedValue;
+        value           uniform 298.15;
+    }
+
+    wallFilm
+    {
+        type            zeroGradient;
+//        type            mapped;
+//        field           Tsf;
+//        average         300;
+//        setAverage      no;
+//        value           uniform 300;
+    }
+
+    film
+    {
+        type            zeroGradient;
+//        type            mapped;
+//        field           Tsf;
+//        average         300;
+//        setAverage      no;
+//        value           uniform 300;
+    }
+
+    inlet
+    {
+        type            inletOutlet;
+        value           uniform 298.15;
+        inletValue      uniform 298.15;
+    }
+
+    inflow
+    {
+        type            fixedValue;
+        value           uniform 298.15;
+    }
+}
+
+
+// ************************************************************************* //

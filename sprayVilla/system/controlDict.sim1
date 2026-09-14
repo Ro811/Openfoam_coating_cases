@@ -56,6 +56,16 @@ libs
     "libmySubmodels.so"
 );
 
+functions
+{
+    yPlus
+    {
+        type        yPlus;
+        libs        ("libfieldFunctionObjects.so"); // or just (fieldFunctionObjects) in newer versions
+        writeControl writeTime;
+    }
+}
+
 
 // functions
 // {

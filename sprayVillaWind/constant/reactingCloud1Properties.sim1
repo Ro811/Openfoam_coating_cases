@@ -1,0 +1,368 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      reactingCloud1Properties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solution
+{
+    active          true;
+    coupled         yes;
+    transient       yes;
+    cellValueSourceCorrection yes;
+    maxCo           0.1;
+
+    sourceTerms
+    {
+        schemes
+        {
+            rho             explicit 1;
+            U               explicit 1;
+            Yi              explicit 1;
+            h               explicit 1;
+            radiation       explicit 1;
+        }
+    }
+
+    interpolationSchemes
+    {
+        rho             cell;
+        U               cellPoint;
+        thermo:mu       cell;
+        T               cell;
+        Cp              cell;
+        kappa           cell;
+        p               cell;
+        DUcDt           cellPoint;
+
+    }
+
+    integrationSchemes
+    {
+        U               Euler;
+        T               analytical;
+    }
+}
+
+constantProperties
+{
+    rho0            1000;
+    T0              298.15;
+    TMin            298.15;
+    Cp0             4187;
+
+    constantVolume  false;
+}
+
+subModels
+{
+    particleForces
+    {
+        sphereDrag;
+        gravity;
+        pressureGradient
+		{
+			U	U;
+		};
+        virtualMass
+        {
+            Cvm 0.5;
+        };
+    }
+
+    injectionModels
+    {
+        model1
+        {
+            type            FlatFanNozzle;
+            SOI             0;
+            massTotal       3.99e-2;                    // Change for coating
+            parcelBasisType mass;
+            injectionMethod arc;
+            flowType        pressureDrivenVelocity;
+            distributionType tapered;
+            outerDiameter   1e-3;
+            Pinj            constant 3e5; 
+            innerDiameter   0;
+            duration        3;
+            sigmaG          72.0e-3;                    // Change for coating
+            rhoG            1.184;                      
+            rhoL            997.56;                     // Change for coating
+            taperedCSVfile "constant/cdf_data_XR.csv";
+            position
+            {
+                type            table;
+                values
+                (
+                    (0.0    (0.892615558568179 -0.08522009505989608 0.6)) // Start position
+                    (3.0    (0.892615558568179 -0.08522009505989608 1.5)) // End position
+                );
+            }
+            direction       (-0.42261826174069944 -0.9063077870366499 0);
+            fanDirection    (0.9063077870366499 -0.42261826174069944 0);
+            parcelsPerSecond 150000;
+            flowRateProfile constant 1;
+
+            Cd              constant 0.9;
+
+            thetaInner      constant 0.0;
+            thetaOuter      constant 55.0;
+            thetaFanDispersion constant 6.0;
+
+            sizeDistribution
+            {
+                type        massRosinRammler;
+
+                massRosinRammlerDistribution
+                {
+                    minValue        40e-06;
+                    maxValue        500e-6;
+                    d               170.3e-6;
+                    n               2.47;
+                    theta           0.53;
+                }
+            }
+
+            // sizeDistribution
+            // {
+            //     type        fixedValue;
+            //     fixedValueDistribution
+            //     {
+            //         value           260e-6;                  
+            //     }
+            // }
+        }
+
+        model2
+        {
+            type            FlatFanNozzle;
+            SOI             0;
+            massTotal       3.99e-2;                    // Change for coating
+            parcelBasisType mass;
+            injectionMethod arc;
+            flowType        pressureDrivenVelocity;
+            distributionType tapered;
+            outerDiameter   1e-3;
+            Pinj            constant 3e5; 
+            innerDiameter   0;
+            duration        3;
+            sigmaG          72.0e-3;                    // Change for coating
+            rhoG            1.184;                      
+            rhoL            997.56;                     // Change for coating
+            taperedCSVfile "constant/cdf_data_XR.csv";
+            //position        (0 0.7993 0);
+            position
+            {
+                type            table;
+                values
+                (
+                    (0.0    (0.5754078331053516 0.06269629654934872 0.6)) // Start position
+                    (3.0    (0.5754078331053516 0.06269629654934872 1.5)) // End position
+                );
+            }
+            direction       (-0.42261826174069944 -0.9063077870366499 0);
+            fanDirection    (0.9063077870366499 -0.42261826174069944 0);
+            parcelsPerSecond 150000;
+            flowRateProfile constant 1;
+
+            Cd              constant 0.9;
+
+            thetaInner      constant 0.0;
+            thetaOuter      constant 55.0;
+            thetaFanDispersion constant 6.0;
+
+            sizeDistribution
+            {
+                type        massRosinRammler;
+
+                massRosinRammlerDistribution
+                {
+                    minValue        40e-06;
+                    maxValue        500e-6;
+                    d               170.3e-6;
+                    n               2.47;
+                    theta           0.53;
+                }
+            }
+
+            // sizeDistribution
+            // {
+            //     type        fixedValue;
+            //     fixedValueDistribution
+            //     {
+            //         value           260e-6;                  
+            //     }
+            // }
+        }
+
+        model3
+        {
+            type            FlatFanNozzle;
+            SOI             0;
+            massTotal       3.99e-2;                    // Change for coating
+            parcelBasisType mass;
+            injectionMethod arc;
+            flowType        pressureDrivenVelocity;
+            distributionType tapered;
+            outerDiameter   1e-3;
+            Pinj            constant 3e5; 
+            innerDiameter   0;
+            duration        3;
+            sigmaG          72.0e-3;                    // Change for coating
+            rhoG            1.184;                      
+            rhoL            997.56;                     // Change for coating
+            taperedCSVfile "constant/cdf_data_XR.csv";
+            //position        (0 0.7993 0);
+            position
+            {
+                type            table;
+                values
+                (
+                    (0.0    (0.2582001076425241 0.21061268815859352 0.6)) // Start position
+                    (3.0    (0.2582001076425241 0.21061268815859352 1.5)) // End position
+                );
+            }
+            direction       (-0.42261826174069944 -0.9063077870366499 0);
+            fanDirection    (0.9063077870366499 -0.42261826174069944 0);
+            parcelsPerSecond 150000;
+            flowRateProfile constant 1;
+
+            Cd              constant 0.9;
+
+            thetaInner      constant 0.0;
+            thetaOuter      constant 55.0;
+            thetaFanDispersion constant 6.0;
+
+            sizeDistribution
+            {
+                type        massRosinRammler;
+
+                massRosinRammlerDistribution
+                {
+                    minValue        40e-06;
+                    maxValue        500e-6;
+                    d               170.3e-6;
+                    n               2.47;
+                    theta           0.53;
+                }
+            }
+
+            // sizeDistribution
+            // {
+            //     type        fixedValue;
+            //     fixedValueDistribution
+            //     {
+            //         value           260e-6;                  
+            //     }
+            // }
+        }
+    }
+    
+
+    dispersionModel none;
+
+    patchInteractionModel localInteraction;
+
+    heatTransferModel RanzMarshall;
+
+    compositionModel singleMixtureFraction;
+
+    phaseChangeModel liquidEvaporation;
+
+    devolatilisationModel none;
+
+    surfaceReactionModel none;
+
+    stochasticCollisionModel none;
+
+    surfaceFilmModel thermoSurfaceFilm;
+
+    radiation       off;
+
+localInteractionCoeffs
+{
+    patches
+    (
+        walls
+        {
+            type escape;
+        }
+        wallFilm
+        {
+            type escape;
+        }
+        inlet
+        {
+            type escape;
+        }
+
+        region0_to_wallFilmRegion_floorFaces
+        {
+            type none;
+        }
+        inflow
+        {
+            type escape;
+        }
+    );
+}
+
+    liquidEvaporationCoeffs
+    {
+        enthalpyTransfer enthalpyDifference;
+
+        activeLiquids    ( H2O );                   // Change for coating
+    }
+
+    RanzMarshallCoeffs
+    {
+        BirdCorrection  false;
+    }
+
+    singleMixtureFractionCoeffs
+    {
+        phases
+        (
+            gas
+            {
+            }
+            liquid
+            {
+                H2O          1;
+            }
+            solid
+            {
+                CaCO3        1;
+            }
+        );
+        YGasTot0        0;
+        YLiquidTot0     0.6484;
+        YSolidTot0      0.3516;
+    }
+
+    thermoSurfaceFilmCoeffs
+    {
+        interactionType absorb;
+        deltaWet        0.0005;
+        Adry            2630;
+        Awet            1320;
+        Cf              0.6;
+    }
+}
+
+
+cloudFunctions
+{}
+
+
+// ************************************************************************* //
