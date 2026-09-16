@@ -16,8 +16,8 @@ FoamFile
 
 solution
 {
-    active          true;
-    coupled         yes;
+    active          false;
+    coupled         no;
     transient       yes;
     cellValueSourceCorrection yes;
     maxCo           0.1;
@@ -99,13 +99,14 @@ subModels
             rhoG            1.184;                      
             rhoL            997.56;                     // Change for coating
             taperedCSVfile "constant/cdf_data_XR.csv";
+            //position        (0 0.7993 0);
             position
             {
                 type            table;
                 values
                 (
-                    (0.0    (0.892615558568179 -0.08522009505989608 0.6)) // Start position
-                    (3.0    (0.892615558568179 -0.08522009505989608 1.5)) // End position
+                    (0.0    (0.8427686302811632 -0.0619760906641576 0.6)) // Start position
+                    (3.0    (0.8427686302811632 -0.0619760906641576 1.5)) // End position
                 );
             }
             direction       (-0.42261826174069944 -0.9063077870366499 0);
@@ -166,8 +167,8 @@ subModels
                 type            table;
                 values
                 (
-                    (0.0    (0.5754078331053516 0.06269629654934872 0.6)) // Start position
-                    (3.0    (0.5754078331053516 0.06269629654934872 1.5)) // End position
+                    (0.0    (0.5255609048183358 0.08594030094508717 0.6)) // Start position
+                    (3.0    (0.5255609048183358 0.08594030094508717 1.5)) // End position
                 );
             }
             direction       (-0.42261826174069944 -0.9063077870366499 0);
@@ -228,8 +229,8 @@ subModels
                 type            table;
                 values
                 (
-                    (0.0    (0.2582001076425241 0.21061268815859352 0.6)) // Start position
-                    (3.0    (0.2582001076425241 0.21061268815859352 1.5)) // End position
+                    (0.0    (0.2083531793555084 0.23385669255433197 0.6)) // Start position
+                    (3.0    (0.2083531793555084 0.23385669255433197 1.5)) // End position
                 );
             }
             direction       (-0.42261826174069944 -0.9063077870366499 0);
@@ -267,7 +268,6 @@ subModels
             // }
         }
     }
-    
 
     dispersionModel none;
 
@@ -289,29 +289,24 @@ subModels
 
     radiation       off;
 
-localInteractionCoeffs
-{
-    patches
-    (
-        walls
+    localInteractionCoeffs
+    {
+        patches
         {
+            walls
+            {
+                type escape;
+            }
+            wallFilm
+            {
+                type escape;
+            }
+            inlet
+            {
             type escape;
+            }
         }
-        wallFilm
-        {
-            type escape;
-        }
-        inlet
-        {
-            type escape;
-        }
-
-        region0_to_wallFilmRegion_floorFaces
-        {
-            type none;
-        }
-    );
-}
+    }
 
     liquidEvaporationCoeffs
     {
@@ -322,7 +317,7 @@ localInteractionCoeffs
 
     RanzMarshallCoeffs
     {
-        BirdCorrection  false;
+        BirdCorrection  true;
     }
 
     singleMixtureFractionCoeffs
@@ -342,8 +337,8 @@ localInteractionCoeffs
             }
         );
         YGasTot0        0;
-        YLiquidTot0     0.6484;
-        YSolidTot0      0.3516;
+        YLiquidTot0     0.6453;
+        YSolidTot0      0.3547;
     }
 
     thermoSurfaceFilmCoeffs

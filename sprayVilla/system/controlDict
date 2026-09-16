@@ -22,13 +22,13 @@ startTime       0;
 
 stopAt          endTime;
 
-endTime         4;
+endTime         1200;
 
-deltaT          1e-03;
+deltaT          1e-02;
 
 writeControl    adjustable;
 
-writeInterval   0.1;
+writeInterval   10;
 
 purgeWrite      0;
 
@@ -54,32 +54,8 @@ libs
 (
     "libmyLagrangianInjectionModelsReact.so"
     "libmySubmodels.so"
+
 );
 
-functions
-{
-    yPlus
-    {
-        type        yPlus;
-        libs        ("libfieldFunctionObjects.so"); // or just (fieldFunctionObjects) in newer versions
-        writeControl writeTime;
-    }
-}
-
-
-// functions
-// {
-//     logFilmDeltaRhoMax
-//     {
-//         type            fieldMinMax;
-//         libs            (fieldFunctionObjects);
-//         region          wallFilmRegion; // Forces execution on the film region
-//         fields          (coatingSolventEvaporation:Ysolvent);
-//         cache           true;
-//         location        false;          // Keeps terminal output compact
-//         writeControl    timeStep;       // Prints every single timestep
-//         writeInterval   1;
-//     }
-// }
 
 // ************************************************************************* //

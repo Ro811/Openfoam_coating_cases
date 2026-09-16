@@ -342,8 +342,8 @@ localInteractionCoeffs
             }
         );
         YGasTot0        0;
-        YLiquidTot0     0.6484;
-        YSolidTot0      0.3516;
+        YLiquidTot0     0.6453;
+        YSolidTot0      0.3547;
     }
 
     thermoSurfaceFilmCoeffs

@@ -88,9 +88,9 @@ thermoSingleLayerCoeffs
 
     phaseChangeModel coatingSolventEvaporation; // Change for coating
 
-    kriegerDoughertyCoeffs // For now, the same as waxSolvent (change later)
+    kriegerDoughertyCoeffs
     {
-        muIntrinsic         5.01;
+        muIntrinsic         4.111;
 
         muSolvent
         {
@@ -101,7 +101,8 @@ thermoSingleLayerCoeffs
             }
         }
         
-        phiMax          0.64;
+        phiMax          0.522;
+        alpha           0.00102;
 
 
     }

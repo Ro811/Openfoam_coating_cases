@@ -18,7 +18,7 @@ FoamFile
 
 defaultFieldValues
 (
-    volVectorFieldValue U (0 0 2)
+    volVectorFieldValue U (0 0 0.1)
     volScalarFieldValue T 298.15
     volScalarFieldValue p 101325
     volScalarFieldValue H2O 0
