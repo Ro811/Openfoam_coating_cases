@@ -88,9 +88,9 @@ thermoSingleLayerCoeffs
 
     phaseChangeModel coatingSolventEvaporation; // Change for coating
 
-    kriegerDoughertyCoeffs // For now, the same as waxSolvent (change later)
+    kriegerDoughertyCoeffs
     {
-        muIntrinsic         5.01;
+        muIntrinsic         4.111;
 
         muSolvent
         {
@@ -101,7 +101,8 @@ thermoSingleLayerCoeffs
             }
         }
         
-        phiMax          0.64;
+        phiMax          0.522;
+        alpha           0.00102;
 
 
     }
@@ -118,12 +119,13 @@ thermoSingleLayerCoeffs
     {
         Tb              373;                        // Boiling point
         deltaMin        5e-6;                       // Min film height to activate
-        L               1.0;                        // Length scale (may change)
+        L               1.0;                        // Length scale
         YinfZero_       false;                       // No mass in primary region (for frozen flow)
         Wsolvent        18;
         activityCoeff   1;
         filmPlaneNormal (0.42261826174069944 0.9063077870366499 0); // Plane normal for film
         filmPlaneCutoff 0.005;                       // Distance from plane where Y is calculated
+        Wvap            29;
     }
 }
 

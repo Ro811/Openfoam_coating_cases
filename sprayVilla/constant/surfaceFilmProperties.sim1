@@ -125,6 +125,7 @@ thermoSingleLayerCoeffs
         activityCoeff   1;
         filmPlaneNormal (0.42261826174069944 0.9063077870366499 0); // Plane normal for film
         filmPlaneCutoff 0.005;                       // Distance from plane where Y is calculated
+        Wvap            29;
     }
 }
 
