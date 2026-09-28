@@ -16,7 +16,7 @@ FoamFile
 
 dimensions      [0 0 0 0 0 0 0];
 
-internalField   uniform 0.21;
+internalField   uniform 0.237;
 
 boundaryField
 {
@@ -39,8 +39,8 @@ boundaryField
     inlet
     {
         type                inletOutlet;
-        value               uniform 0.21;
-        inletValue          uniform 0.21;
+        value               uniform 0.237;
+        inletValue          uniform 0.237;
     }
 }
 

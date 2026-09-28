@@ -16,7 +16,7 @@ FoamFile
 
 dimensions      [0 0 0 0 0 0 0];
 
-internalField   uniform 0;
+internalField   uniform 0.0117;
 
 boundaryField
 {
@@ -28,8 +28,8 @@ boundaryField
     inlet
     {
         type                inletOutlet;
-        value               uniform 0;
-        inletValue          uniform 0;
+        value               uniform 0.0117;
+        inletValue          uniform 0.0117;
     }
 
     film
