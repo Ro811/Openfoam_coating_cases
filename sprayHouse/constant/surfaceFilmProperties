@@ -27,7 +27,7 @@ thermoSingleLayerCoeffs
     liquidCoeffs
     {
         useReferenceValues no;
-        liquid      H2O;                                            // Change for coating
+        liquid      PAR;                                            // Change for coating
     }
 
     filmViscosityModel kriegerDougherty;

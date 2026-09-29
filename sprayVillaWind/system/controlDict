@@ -54,6 +54,8 @@ libs
 (
     "libmyLagrangianInjectionModelsReact.so"
     "libmySubmodels.so"
+    "libmyLaminarModel.so"
+    "libPARSubmodel.so"
 );
 
 functions

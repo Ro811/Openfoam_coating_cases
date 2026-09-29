@@ -10,13 +10,13 @@ FoamFile
     version     2.0;
     format      ascii;
     class       volScalarField;
-    object      H2O;
+    object      PAR;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 dimensions      [0 0 0 0 0 0 0];
 
-internalField   uniform 0.0117;
+internalField   uniform 0;
 
 boundaryField
 {
@@ -28,8 +28,8 @@ boundaryField
     inlet
     {
         type                inletOutlet;
-        value               uniform 0.0117;
-        inletValue          uniform 0.0117;
+        value               uniform 0;
+        inletValue          uniform 0;
     }
 
     film

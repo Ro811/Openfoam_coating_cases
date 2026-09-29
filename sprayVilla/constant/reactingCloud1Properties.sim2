@@ -95,7 +95,7 @@ subModels
             Pinj            constant 3e5; 
             innerDiameter   0;
             duration        3;
-            sigmaG          72.0e-3;                    // Change for coating
+            sigmaG          31.3e-3;                    // Change for coating
             rhoG            1.184;                      
             rhoL            997.56;                     // Change for coating
             taperedCSVfile "constant/cdf_data_XR.csv";
@@ -157,7 +157,7 @@ subModels
             Pinj            constant 3e5; 
             innerDiameter   0;
             duration        3;
-            sigmaG          72.0e-3;                    // Change for coating
+            sigmaG          31.3e-3;                    // Change for coating
             rhoG            1.184;                      
             rhoL            997.56;                     // Change for coating
             taperedCSVfile "constant/cdf_data_XR.csv";
@@ -219,7 +219,7 @@ subModels
             Pinj            constant 3e5; 
             innerDiameter   0;
             duration        3;
-            sigmaG          72.0e-3;                    // Change for coating
+            sigmaG          31.3e-3;                    // Change for coating
             rhoG            1.184;                      
             rhoL            997.56;                     // Change for coating
             taperedCSVfile "constant/cdf_data_XR.csv";
@@ -312,7 +312,7 @@ subModels
     {
         enthalpyTransfer enthalpyDifference;
 
-        activeLiquids    ( H2O );                   // Change for coating
+        activeLiquids    ( PAR );                   // Change for coating
     }
 
     RanzMarshallCoeffs
@@ -329,7 +329,7 @@ subModels
             }
             liquid
             {
-                H2O          1;
+                PAR          1;
             }
             solid
             {

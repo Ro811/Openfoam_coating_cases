@@ -27,7 +27,7 @@ thermoSingleLayerCoeffs
     liquidCoeffs
     {
         useReferenceValues no;
-        liquid      H2O;                                            // Change for coating
+        liquid      PAR;                                            // Change for coating
     }
 
     filmViscosityModel kriegerDougherty;
@@ -72,10 +72,10 @@ thermoSingleLayerCoeffs
             type            normal;
             normalDistribution
             {
-                minValue        35;
-                maxValue        35;
-                mu              35;
-                sigma           10;
+                minValue        24.7;
+                maxValue        28.7;
+                mu              26.7;
+                sigma           2;
             }
         }
 

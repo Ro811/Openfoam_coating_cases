@@ -35,7 +35,7 @@ inertSpecie     N2;
 
 liquids
 {
-    H2O;
+    PAR;
 }
 
 solids
