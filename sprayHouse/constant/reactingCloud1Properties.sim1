@@ -56,7 +56,7 @@ solution
 
 constantProperties
 {
-    rho0            1000;
+    rho0            1040;
     T0              298.15;
     TMin            298.15;
     Cp0             4187;
@@ -86,7 +86,7 @@ subModels
         {
             type            FlatFanNozzle;
             SOI             0;
-            massTotal       3.99e-2;                    // Change for coating
+            massTotal       4.16e-2;                    
             parcelBasisType mass;
             injectionMethod arc;
             flowType        pressureDrivenVelocity;
@@ -95,9 +95,9 @@ subModels
             Pinj            constant 3e5; 
             innerDiameter   0;
             duration        3;
-            sigmaG          31.3e-3;                    // Change for coating
+            sigmaG          31.3e-3;                   
             rhoG            1.184;                      
-            rhoL            997.56;                     // Change for coating
+            rhoL            1040;                     
             taperedCSVfile "constant/cdf_data_XR.csv";
             //position        (0 0.7993 0);
             position
@@ -193,7 +193,7 @@ localInteractionCoeffs
     {
         enthalpyTransfer enthalpyDifference;
 
-        activeLiquids    ( PAR );                   // Change for coating
+        activeLiquids    ( PAR );                  
     }
 
     RanzMarshallCoeffs
