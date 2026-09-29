@@ -54,6 +54,7 @@ libs
 (
     "libmyLagrangianInjectionModelsReact.so"
     "libmySubmodels.so"
+    "libmyLaminarModel.so"
 );
 
 functions

@@ -38,8 +38,8 @@ thermoSingleLayerCoeffs
 
     radiationModel  none;
 
-    turbulence  laminar;
-    laminarCoeffs
+    turbulence  laminar2;
+    laminar2Coeffs
     {
         Cf          0.001;
     }
