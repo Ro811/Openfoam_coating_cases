@@ -43,7 +43,7 @@ boundaryField
     film
     {
         type            convectiveHeatTransfer;
-        L               1.0;                    // Length of glass
+        L               0.17;                    // Length of glass
         value           uniform 0;   
     }
 }

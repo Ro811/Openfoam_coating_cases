@@ -22,7 +22,7 @@ startTime       0;
 
 stopAt          endTime;
 
-endTime         1200;
+endTime         10000;
 
 deltaT          1e-02;
 
@@ -57,6 +57,43 @@ libs
     "libmyLaminarModel.so"
     "libPARSubmodel.so"
 );
+
+
+
+functions
+{
+    mu_min
+    {
+        libs               (libutilityFunctionObjects);
+        type                coded;
+        region              wallFilmRegion;
+        name               mu_min;
+        enabled             yes;
+        writeControl        timeStep;
+        writeInterval       1;
+        evaluateControl      timeStep;
+        evaluateInterval    1;
+
+        codeExecute
+        #{
+            const auto& mu = mesh().lookupObject<volScalarField>("muf");
+            scalar min_mu = min(mu).value();
+            Info << "Minimum viscosity : " << min_mu << endl;
+            if ( min_mu >= 5 )
+            {
+                Info << "Coating has consolidated, stopping the simulation." << endl;
+
+                // 4. Force a write of the data right now
+                const_cast<Time&>(mesh().time()).writeNow();
+
+                // 5. Throw a clean fatal error to safely kill the simulation across all MPI processes
+                FatalErrorInFunction
+                    << "Simulation stopped automatically because min(muf) = " << min_mu << " >= 4999"
+                    << exit(FatalError);
+            }
+        #};
+    }
+}
 
 
 // ************************************************************************* //

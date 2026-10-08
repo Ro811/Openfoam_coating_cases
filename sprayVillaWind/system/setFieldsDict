@@ -18,12 +18,12 @@ FoamFile
 
 defaultFieldValues
 (
-    volVectorFieldValue U (0 0 2)
-    volScalarFieldValue T 298.15
+    volVectorFieldValue U (0 0 $SWEEP_U)
+    volScalarFieldValue T $SWEEP_T
     volScalarFieldValue p 101325
-    volScalarFieldValue H2O 0
-    volScalarFieldValue N2  0.79
-    volScalarFieldValue O2 0.21
+    volScalarFieldValue PAR $SWEEP_YH2O
+    volScalarFieldValue N2  $SWEEP_N2
+    volScalarFieldValue O2 $SWEEP_O2
 );
 
 regions

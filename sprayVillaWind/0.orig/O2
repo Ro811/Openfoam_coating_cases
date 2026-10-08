@@ -16,7 +16,7 @@ FoamFile
 
 dimensions      [0 0 0 0 0 0 0];
 
-internalField   uniform 0.21;
+internalField   uniform $SWEEP_O2;
 
 boundaryField
 {
@@ -39,14 +39,14 @@ boundaryField
     outlet
     {
         type                inletOutlet;
-        value               uniform 0.21;
-        inletValue          uniform 0.21;
+        value               uniform $SWEEP_O2;
+        inletValue          uniform $SWEEP_O2;
     }
 
     inflow
     {
         type                fixedValue;
-        value               uniform 0.21;
+        value               uniform $SWEEP_O2;
     }
 }
 

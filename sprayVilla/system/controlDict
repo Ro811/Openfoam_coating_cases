@@ -22,13 +22,13 @@ startTime       0;
 
 stopAt          endTime;
 
-endTime         4;
+endTime         10000;
 
-deltaT          1e-03;
+deltaT          1e-02;
 
 writeControl    adjustable;
 
-writeInterval   0.1;
+writeInterval   60;
 
 purgeWrite      0;
 
@@ -56,32 +56,43 @@ libs
     "libmySubmodels.so"
     "libmyLaminarModel.so"
     "libPARSubmodel.so"
+
 );
 
 functions
 {
-    yPlus
+    mu_min
     {
-        type        yPlus;
-        libs        ("libfieldFunctionObjects.so"); // or just (fieldFunctionObjects) in newer versions
-        writeControl writeTime;
+        libs                (libutilityFunctionObjects);
+        type                coded;
+        region              wallFilmRegion;
+        name               mu_min;
+        enabled             yes;
+        writeControl        timeStep;
+        writeInterval       1;
+        evaluateControl      timeStep;
+        evaluateInterval    1;
+
+        codeExecute
+        #{
+            const auto& mu = mesh().lookupObject<volScalarField>("muf");
+            scalar min_mu = min(mu).value();
+            Info << "Minimum viscosity : " << min_mu << endl;
+            if ( min_mu >= 4999 )
+            {
+                Info << "Coating has consolidated, stopping the simulation." << endl;
+
+                // 4. Force a write of the data right now
+                const_cast<Time&>(mesh().time()).writeNow();
+
+                // 5. Throw a clean fatal error to safely kill the simulation across all MPI processes
+                FatalErrorInFunction
+                    << "Simulation stopped automatically because min(muf) = " << min_mu << " >= 4999"
+                    << exit(FatalError);
+            }
+        #};
     }
 }
 
-
-// functions
-// {
-//     logFilmDeltaRhoMax
-//     {
-//         type            fieldMinMax;
-//         libs            (fieldFunctionObjects);
-//         region          wallFilmRegion; // Forces execution on the film region
-//         fields          (coatingSolventEvaporation:Ysolvent);
-//         cache           true;
-//         location        false;          // Keeps terminal output compact
-//         writeControl    timeStep;       // Prints every single timestep
-//         writeInterval   1;
-//     }
-// }
 
 // ************************************************************************* //

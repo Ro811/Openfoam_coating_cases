@@ -16,7 +16,7 @@ FoamFile
 
 dimensions      [0 0 0 1 0 0 0];
 
-internalField   uniform  298.15;
+internalField   uniform  $SWEEP_T;
 
 boundaryField
 {
@@ -30,26 +30,26 @@ boundaryField
     "(region0_to.*)"
     {
         type            fixedValue;
-        value           uniform 298.15;
+        value           uniform $SWEEP_T;
     }
 
     // floor sides
     outlet
     {
         type            fixedValue;
-        value           uniform 298.15;
+        value           uniform $SWEEP_T;
     }
 
     walls
     {
         type            fixedValue;
-        value           uniform 298.15;
+        value           uniform $SWEEP_T;
     }
 
     wallFilm
     {
         type            fixedValue;
-        value           uniform 298.15;
+        value           uniform $SWEEP_T;
     }
 }
 

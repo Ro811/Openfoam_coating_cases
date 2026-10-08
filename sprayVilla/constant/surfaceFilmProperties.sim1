@@ -36,7 +36,13 @@ thermoSingleLayerCoeffs
 
     hydrophilic no;                                                 // Spreads on glass (wettability)
 
-    radiationModel  none;
+    radiationModel  constantRadiation;
+    constantRadiationCoeffs
+    {
+        absorptivity 0.013;
+        timeStart   0;
+        duration    1200;
+    }
 
     turbulence  laminar2;
     laminar2Coeffs
@@ -126,7 +132,7 @@ thermoSingleLayerCoeffs
         filmPlaneNormal (0.42261826174069944 0.9063077870366499 0); // Plane normal for film
         filmPlaneCutoff 0.005;                       // Distance from plane where Y is calculated
         Wvap            28.85;
-        W               0.17;
+        W               0.20;
     }
 }
 

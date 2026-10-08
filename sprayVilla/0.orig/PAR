@@ -16,7 +16,7 @@ FoamFile
 
 dimensions      [0 0 0 0 0 0 0];
 
-internalField   uniform 0.0117;
+internalField   uniform $SWEEP_YH2O;
 
 boundaryField
 {
@@ -28,8 +28,8 @@ boundaryField
     inlet
     {
         type                inletOutlet;
-        value               uniform 0.0117;
-        inletValue          uniform 0.0117;
+        value               uniform $SWEEP_YH2O;
+        inletValue          uniform $SWEEP_YH2O;
     }
 
     film

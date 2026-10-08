@@ -22,9 +22,9 @@ T
         {
             type            mapped;
             field       Tsf;
-            average         298.15;
+            average         $SWEEP_T;
             setAverage      no;
-            value           uniform 298.15;
+            value           uniform $SWEEP_T;
         }
     }
 }

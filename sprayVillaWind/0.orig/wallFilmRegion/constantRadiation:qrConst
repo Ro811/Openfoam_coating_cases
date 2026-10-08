@@ -1,0 +1,21 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0/wallFilmRegion";
+    object      constantRadiation:qrConst;
+}
+
+dimensions      [1 0 -3 0 0 0 0]; // W/m^2
+
+internalField   uniform $SWEEP_RAD;
+
+boundaryField
+{
+    // Match the patch names of your wallFilmRegion mesh
+    "(.*)"
+    {
+        type            zeroGradient;
+    }
+}

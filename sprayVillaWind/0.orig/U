@@ -16,7 +16,7 @@ FoamFile
 
 dimensions      [0 1 -1 0 0 0 0];
 
-internalField   uniform (0 0 0);
+internalField   uniform (0 0 $SWEEP_UX);
 
 boundaryField
 {
@@ -55,7 +55,7 @@ boundaryField
     inflow
     {
         type            fixedValue;
-        value           uniform (0 0 3);
+        value           uniform (0 0 $SWEEP_UX);
     }
 }
 

@@ -38,8 +38,8 @@ thermoSingleLayerCoeffs
 
     radiationModel  none;
 
-    turbulence  laminar;
-    laminarCoeffs
+    turbulence  laminar2;
+    laminar2Coeffs
     {
         Cf          0.001;
     }
@@ -121,11 +121,12 @@ thermoSingleLayerCoeffs
         deltaMin        5e-6;                       // Min film height to activate
         L               1.0;                        // Length scale
         YinfZero_       false;                       // No mass in primary region (for frozen flow)
-        Wsolvent        18;
+        Wsolvent        18.015;
         activityCoeff   1;
         filmPlaneNormal (0.42261826174069944 0.9063077870366499 0); // Plane normal for film
         filmPlaneCutoff 0.005;                       // Distance from plane where Y is calculated
-        Wvap            29;
+        Wvap            28.85;
+        W               0.17;
     }
 }
 
