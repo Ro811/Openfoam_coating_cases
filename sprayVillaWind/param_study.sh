@@ -40,7 +40,7 @@ for r in "${radiations[@]}"; do
                 # 4. ISOLATE AND SAVE THE LAST DATA FOLDER
                 if [ -n "$LAST_TIME" ] && [ "$LAST_TIME" != "0" ]; then
                     # Create a specific results folder for this simulation
-                    DEST_DIR="master_results/run_${run_count}_U${u}_T${t}_H${h}_R${r}"
+                    DEST_DIR="master_results/run_${run_count}_U_${u}_T_${t}_H_${h}_R_${r}"
                     mkdir -p "$DEST_DIR"
                     
                     # Copy the last time step folder and the constant/system rules for post-processing context

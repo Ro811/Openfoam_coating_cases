@@ -36,7 +36,13 @@ thermoSingleLayerCoeffs
 
     hydrophilic no;                                                 // Spreads on glass (wettability)
 
-    radiationModel  none;
+    radiationModel  constantRadiation;
+    constantRadiationCoeffs
+    {
+        absorptivity 0.0185;
+        timeStart   0;
+        duration    10000;
+    }
 
     turbulence  laminar2;
     laminar2Coeffs

@@ -86,7 +86,7 @@ subModels
         {
             type            FlatFanNozzle;
             SOI             0;
-            massTotal       4.16e-2;                    
+            massTotal       1.4e-2;                    
             parcelBasisType mass;
             injectionMethod arc;
             flowType        pressureDrivenVelocity;
@@ -94,7 +94,7 @@ subModels
             outerDiameter   1e-3;
             Pinj            constant 3e5; 
             innerDiameter   0;
-            duration        3;
+            duration        1;
             sigmaG          31.3e-3;                    
             rhoG            1.184;                      
             rhoL            1040;                     
@@ -104,8 +104,8 @@ subModels
                 type            table;
                 values
                 (
-                    (0.0    (0.892615558568179 -0.08522009505989608 0.6)) // Start position
-                    (3.0    (0.892615558568179 -0.08522009505989608 1.5)) // End position
+                    (0.0    (0.9137464716552139 -0.03990470570806359 0.6)) // Start position
+                    (1.0    (0.9137464716552139 -0.03990470570806359 1.5)) // End position
                 );
             }
             direction       (-0.42261826174069944 -0.9063077870366499 0);
@@ -147,7 +147,7 @@ subModels
         {
             type            FlatFanNozzle;
             SOI             0;
-            massTotal       4.16e-2;                    
+            massTotal       1.4e-2;                    
             parcelBasisType mass;
             injectionMethod arc;
             flowType        pressureDrivenVelocity;
@@ -155,7 +155,7 @@ subModels
             outerDiameter   1e-3;
             Pinj            constant 3e5; 
             innerDiameter   0;
-            duration        3;
+            duration        1;
             sigmaG          31.3e-3;                    
             rhoG            1.184;                      
             rhoL            1040;                     
@@ -166,8 +166,8 @@ subModels
                 type            table;
                 values
                 (
-                    (0.0    (0.5754078331053516 0.06269629654934872 0.6)) // Start position
-                    (3.0    (0.5754078331053516 0.06269629654934872 1.5)) // End position
+                    (0.0    (0.5965387461923866 0.10801168590118121 0.6)) // Start position
+                    (1.0    (0.5965387461923866 0.10801168590118121 1.5)) // End position
                 );
             }
             direction       (-0.42261826174069944 -0.9063077870366499 0);
@@ -209,7 +209,7 @@ subModels
         {
             type            FlatFanNozzle;
             SOI             0;
-            massTotal       4.16e-2;                    
+            massTotal       1.4e-2;                    
             parcelBasisType mass;
             injectionMethod arc;
             flowType        pressureDrivenVelocity;
@@ -217,7 +217,7 @@ subModels
             outerDiameter   1e-3;
             Pinj            constant 3e5; 
             innerDiameter   0;
-            duration        3;
+            duration        1;
             sigmaG          31.3e-3;                    
             rhoG            1.184;                      
             rhoL            1040;                     
@@ -228,8 +228,8 @@ subModels
                 type            table;
                 values
                 (
-                    (0.0    (0.2582001076425241 0.21061268815859352 0.6)) // Start position
-                    (3.0    (0.2582001076425241 0.21061268815859352 1.5)) // End position
+                    (0.0    (0.27933102072955907 0.255928077510426 0.6)) // Start position
+                    (1.0    (0.27933102072955907 0.255928077510426 1.5)) // End position
                 );
             }
             direction       (-0.42261826174069944 -0.9063077870366499 0);

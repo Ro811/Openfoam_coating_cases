@@ -19,6 +19,7 @@
 **/constant/wallFilmRegion/
 **/system/wallFilmRegion/
 **/dynamicCode/
+**/master_results
 # Python/MATLAB post-processing leftovers
 __pycache__/
 *.log

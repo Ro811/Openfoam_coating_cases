@@ -28,7 +28,7 @@ deltaT          1e-02;
 
 writeControl    adjustable;
 
-writeInterval   10;
+writeInterval   60;
 
 purgeWrite      0;
 
@@ -83,10 +83,10 @@ functions
             {
                 Info << "Coating has consolidated, stopping the simulation." << endl;
 
-                // 4. Force a write of the data right now
+                // Save the current time step
                 const_cast<Time&>(mesh().time()).writeNow();
 
-                // 5. Throw a clean fatal error to safely kill the simulation across all MPI processes
+                // Stop the simulation by throwing a fatal error
                 FatalErrorInFunction
                     << "Simulation stopped automatically because min(muf) = " << min_mu << " >= 5"
                     << exit(FatalError);

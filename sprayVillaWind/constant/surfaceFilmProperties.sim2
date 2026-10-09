@@ -39,9 +39,9 @@ thermoSingleLayerCoeffs
     radiationModel  constantRadiation;
     constantRadiationCoeffs
     {
-        absorptivity 0.013;
+        absorptivity 0.0185;
         timeStart   0;
-        duration    1200;
+        duration    10000;
     }
 
     turbulence  laminar2;

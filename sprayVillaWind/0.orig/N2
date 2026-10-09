@@ -16,7 +16,7 @@ FoamFile
 
 dimensions      [0 0 0 0 0 0 0];
 
-internalField   uniform $SWEEP_N2;
+internalField   uniform $SWEEP_YN2;
 
 boundaryField
 {
@@ -28,14 +28,14 @@ boundaryField
     outlet
     {
         type                inletOutlet;
-        value               uniform $SWEEP_N2;
-        inletValue          uniform $SWEEP_N2;
+        value               uniform $SWEEP_YN2;
+        inletValue          uniform $SWEEP_YN2;
     }
 
     inflow
     {
         type                fixedValue;
-        value               uniform $SWEEP_N2;
+        value               uniform $SWEEP_YN2;
     }
 
     wallFilm
