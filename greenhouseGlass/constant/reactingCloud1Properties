@@ -86,7 +86,7 @@ subModels
         {
             type            FlatFanNozzle;
             SOI             0;
-            massTotal       1.4e-2;                    
+            massTotal       2.8e-2;                    
             parcelBasisType mass;
             injectionMethod arc;
             flowType        pressureDrivenVelocity;
@@ -94,7 +94,7 @@ subModels
             outerDiameter   1e-3;
             Pinj            constant 3e5; 
             innerDiameter   0;
-            duration        1;
+            duration        2;
             sigmaG          31.3e-3;                    
             rhoG            1.184;                      
             rhoL            1040;                     
@@ -104,12 +104,12 @@ subModels
                 type            table;
                 values
                 (
-                    (0.0    (0.9137464716552139 -0.03990470570806359 0.6)) // Start position
-                    (1.0    (0.9137464716552139 -0.03990470570806359 1.5)) // End position
+                    (0.0    (1.9066693891909672 -0.392857277293096 0.05)) // Start position
+                    (2.0    (1.9066693891909672 -0.392857277293096 2.05)) // End position
                 );
             }
-            direction       (-0.42261826174069944 -0.9063077870366499 0);
-            fanDirection    (0.9063077870366499 -0.42261826174069944 0);
+            direction       (-0.374606593415912 -0.9271838545667874 0);
+            fanDirection    (0.9271838545667874 -0.374606593415912 0);
             parcelsPerSecond 150000;
             flowRateProfile constant 1;
 
@@ -147,7 +147,7 @@ subModels
         {
             type            FlatFanNozzle;
             SOI             0;
-            massTotal       1.4e-2;                    
+            massTotal       2.8e-2;                    
             parcelBasisType mass;
             injectionMethod arc;
             flowType        pressureDrivenVelocity;
@@ -155,23 +155,22 @@ subModels
             outerDiameter   1e-3;
             Pinj            constant 3e5; 
             innerDiameter   0;
-            duration        1;
+            duration        2;
             sigmaG          31.3e-3;                    
             rhoG            1.184;                      
             rhoL            1040;                     
             taperedCSVfile "constant/cdf_data_XR.csv";
-            //position        (0 0.7993 0);
             position
             {
                 type            table;
                 values
                 (
-                    (0.0    (0.5965387461923866 0.10801168590118121 0.6)) // Start position
-                    (1.0    (0.5965387461923866 0.10801168590118121 1.5)) // End position
+                    (0.0    (1.5821550400925914 -0.26174496959752674 0.05)) // Start position
+                    (2.0    (1.5821550400925914 -0.26174496959752674 2.05)) // End position
                 );
             }
-            direction       (-0.42261826174069944 -0.9063077870366499 0);
-            fanDirection    (0.9063077870366499 -0.42261826174069944 0);
+            direction       (-0.374606593415912 -0.9271838545667874 0);
+            fanDirection    (0.9271838545667874 -0.374606593415912 0);
             parcelsPerSecond 150000;
             flowRateProfile constant 1;
 
@@ -209,7 +208,7 @@ subModels
         {
             type            FlatFanNozzle;
             SOI             0;
-            massTotal       1.4e-2;                    
+            massTotal       2.8e-2;                    
             parcelBasisType mass;
             injectionMethod arc;
             flowType        pressureDrivenVelocity;
@@ -217,23 +216,205 @@ subModels
             outerDiameter   1e-3;
             Pinj            constant 3e5; 
             innerDiameter   0;
-            duration        1;
+            duration        2;
             sigmaG          31.3e-3;                    
             rhoG            1.184;                      
             rhoL            1040;                     
             taperedCSVfile "constant/cdf_data_XR.csv";
-            //position        (0 0.7993 0);
             position
             {
                 type            table;
                 values
                 (
-                    (0.0    (0.27933102072955907 0.255928077510426 0.6)) // Start position
-                    (1.0    (0.27933102072955907 0.255928077510426 1.5)) // End position
+                    (0.0    (1.257640690994216 -0.13063266190195755 0.05)) // Start position
+                    (2.0    (1.257640690994216 -0.13063266190195755 2.05)) // End position
                 );
             }
-            direction       (-0.42261826174069944 -0.9063077870366499 0);
-            fanDirection    (0.9063077870366499 -0.42261826174069944 0);
+            direction       (-0.374606593415912 -0.9271838545667874 0);
+            fanDirection    (0.9271838545667874 -0.374606593415912 0);
+            parcelsPerSecond 150000;
+            flowRateProfile constant 1;
+
+            Cd              constant 0.9;
+
+            thetaInner      constant 0.0;
+            thetaOuter      constant 55.0;
+            thetaFanDispersion constant 6.0;
+
+            sizeDistribution
+            {
+                type        massRosinRammler;
+
+                massRosinRammlerDistribution
+                {
+                    minValue        40e-06;
+                    maxValue        500e-6;
+                    d               170.3e-6;
+                    n               2.47;
+                    theta           0.53;
+                }
+            }
+
+            // sizeDistribution
+            // {
+            //     type        fixedValue;
+            //     fixedValueDistribution
+            //     {
+            //         value           260e-6;                  
+            //     }
+            // }
+        }
+
+        model4
+        {
+            type            FlatFanNozzle;
+            SOI             0;
+            massTotal       2.8e-2;                    
+            parcelBasisType mass;
+            injectionMethod arc;
+            flowType        pressureDrivenVelocity;
+            distributionType tapered;
+            outerDiameter   1e-3;
+            Pinj            constant 3e5; 
+            innerDiameter   0;
+            duration        2;
+            sigmaG          31.3e-3;                    
+            rhoG            1.184;                      
+            rhoL            1040;                     
+            taperedCSVfile "constant/cdf_data_XR.csv";
+            position
+            {
+                type            table;
+                values
+                (
+                    (0.0    (0.9331263418958404 0.0004796457936115939 0.05)) // Start position
+                    (2.0    (0.9331263418958404 0.0004796457936115939 2.05)) // End position
+                );
+            }
+            direction       (-0.374606593415912 -0.9271838545667874 0);
+            fanDirection    (0.9271838545667874 -0.374606593415912 0);
+            parcelsPerSecond 150000;
+            flowRateProfile constant 1;
+
+            Cd              constant 0.9;
+
+            thetaInner      constant 0.0;
+            thetaOuter      constant 55.0;
+            thetaFanDispersion constant 6.0;
+
+            sizeDistribution
+            {
+                type        massRosinRammler;
+
+                massRosinRammlerDistribution
+                {
+                    minValue        40e-06;
+                    maxValue        500e-6;
+                    d               170.3e-6;
+                    n               2.47;
+                    theta           0.53;
+                }
+            }
+
+            // sizeDistribution
+            // {
+            //     type        fixedValue;
+            //     fixedValueDistribution
+            //     {
+            //         value           260e-6;                  
+            //     }
+            // }
+        }
+
+        model5
+        {
+            type            FlatFanNozzle;
+            SOI             0;
+            massTotal       2.8e-2;                    
+            parcelBasisType mass;
+            injectionMethod arc;
+            flowType        pressureDrivenVelocity;
+            distributionType tapered;
+            outerDiameter   1e-3;
+            Pinj            constant 3e5; 
+            innerDiameter   0;
+            duration        2;
+            sigmaG          31.3e-3;                    
+            rhoG            1.184;                      
+            rhoL            1040;                     
+            taperedCSVfile "constant/cdf_data_XR.csv";
+            position
+            {
+                type            table;
+                values
+                (
+                    (0.0    (0.6086119927974649 0.13159195348918082 0.05)) // Start position
+                    (2.0    (0.6086119927974649 0.13159195348918082 2.05)) // End position
+                );
+            }
+            direction       (-0.374606593415912 -0.9271838545667874 0);
+            fanDirection    (0.9271838545667874 -0.374606593415912 0);
+            parcelsPerSecond 150000;
+            flowRateProfile constant 1;
+
+            Cd              constant 0.9;
+
+            thetaInner      constant 0.0;
+            thetaOuter      constant 55.0;
+            thetaFanDispersion constant 6.0;
+
+            sizeDistribution
+            {
+                type        massRosinRammler;
+
+                massRosinRammlerDistribution
+                {
+                    minValue        40e-06;
+                    maxValue        500e-6;
+                    d               170.3e-6;
+                    n               2.47;
+                    theta           0.53;
+                }
+            }
+
+            // sizeDistribution
+            // {
+            //     type        fixedValue;
+            //     fixedValueDistribution
+            //     {
+            //         value           260e-6;                  
+            //     }
+            // }
+        }
+
+        model6
+        {
+            type            FlatFanNozzle;
+            SOI             0;
+            massTotal       2.8e-2;                    
+            parcelBasisType mass;
+            injectionMethod arc;
+            flowType        pressureDrivenVelocity;
+            distributionType tapered;
+            outerDiameter   1e-3;
+            Pinj            constant 3e5; 
+            innerDiameter   0;
+            duration        2;
+            sigmaG          31.3e-3;                    
+            rhoG            1.184;                      
+            rhoL            1040;                     
+            taperedCSVfile "constant/cdf_data_XR.csv";
+            position
+            {
+                type            table;
+                values
+                (
+                    (0.0    (0.2840976436990892 0.2627042611847501 0.05)) // Start position
+                    (2.0    (0.2840976436990892 0.2627042611847501 2.05)) // End position
+                );
+            }
+            direction       (-0.374606593415912 -0.9271838545667874 0);
+            fanDirection    (0.9271838545667874 -0.374606593415912 0);
             parcelsPerSecond 150000;
             flowRateProfile constant 1;
 

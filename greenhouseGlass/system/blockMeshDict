@@ -19,19 +19,19 @@ scale   1;
 vertices
 (
     (0.0000 0.0000 0.0000) // Vertex 0
-    (1.0063 -0.4692 0.0000) // Vertex 1
-    (1.0063 -0.4692 2.6600) // Vertex 2
-    (0.0000 0.0000 2.6600) // Vertex 3
-    (0.0000 0.6774 0.0000) // Vertex 4
-    (1.0063 0.6774 0.0000) // Vertex 5
-    (1.0063 0.6774 2.6600) // Vertex 6
-    (0.0000 0.6774 2.6600) // Vertex 7
+    (1.9285 -0.7792 0.0000) // Vertex 1
+    (1.9285 -0.7792 2.1250) // Vertex 2
+    (0.0000 0.0000 2.1250) // Vertex 3
+    (0.3746 0.9272 0.0000) // Vertex 4
+    (2.3031 0.1480 0.0000) // Vertex 5
+    (2.3031 0.1480 2.1250) // Vertex 6
+    (0.3746 0.9272 2.1250) // Vertex 7
 );
 
 // Fixed block configurations to satisfy the right-hand rule
 blocks
 (
-    hex (0 1 5 4 3 2 6 7) (37 44 107) simpleGrading (1 1 1)
+    hex (0 1 5 4 3 2 6 7) (93 40 85) simpleGrading (1 1 1)
 );
 
 edges

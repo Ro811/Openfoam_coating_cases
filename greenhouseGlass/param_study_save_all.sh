@@ -33,8 +33,8 @@ for r in "${radiations[@]}"; do
                 # 2. Run the solver
                 ./run_sim.sh
                 
-                # Save all results from 60 s onward
-                START_TIME=60
+                # Save all results from 2 s onward
+                START_TIME=3
 
                 DEST_DIR="master_results/run_${run_count}_U_${u}_T_${t}_H_${h}_R_${r}"
                 mkdir -p "$DEST_DIR"
