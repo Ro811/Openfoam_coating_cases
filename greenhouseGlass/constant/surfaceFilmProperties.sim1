@@ -41,7 +41,7 @@ thermoSingleLayerCoeffs
     {
         absorptivity 0.0185;
         timeStart   0;
-        duration    10000;
+        duration    20000;
     }
 
     turbulence  laminar2;
@@ -78,10 +78,10 @@ thermoSingleLayerCoeffs
             type            normal;
             normalDistribution
             {
-                minValue        35;
-                maxValue        35;
-                mu              35;
-                sigma           10;
+                minValue        24.7;
+                maxValue        28.7;
+                mu              26.7;
+                sigma           2;
             }
         }
 
