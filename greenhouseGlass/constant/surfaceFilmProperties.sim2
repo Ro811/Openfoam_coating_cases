@@ -129,7 +129,7 @@ thermoSingleLayerCoeffs
         YinfZero_       false;                       // No mass in primary region (for frozen flow)
         Wsolvent        18.015;
         activityCoeff   1;
-        filmPlaneNormal (0.374606593415912 0.9271838545667874 0); // Plane normal for film
+        filmPlaneNormal (0.3826834323650898 0.9238795325112867 0); // Plane normal for film
         filmPlaneCutoff 0.005;                       // Distance from plane where Y is calculated
         Wvap            28.85;
         W               1.125;

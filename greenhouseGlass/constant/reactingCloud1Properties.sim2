@@ -59,7 +59,7 @@ constantProperties
     rho0            1040;
     T0              $SWEEP_T;
     TMin            $SWEEP_T;
-    Cp0             4187;
+    Cp0             3435;
 
     constantVolume  false;
 }

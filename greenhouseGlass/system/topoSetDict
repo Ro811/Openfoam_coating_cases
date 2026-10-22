@@ -23,7 +23,7 @@ actions
         type    faceSet;
         action  new;
         source  boxToFace;
-        box     (0 -0.779181714305097  0.5) (1.9285424174989179 0 1.625); // Change to your target min/max coordinates
+        box     (0 -0.7959815393193868  0.5) (1.9216694276234765 0 1.625); // Change to your target min/max coordinates
     }
 
     // 2. Filter the temporary set to keep ONLY faces that belong to the wallFilm patch
