@@ -3,7 +3,7 @@
 # Define parameter arrays
 velocities=(0.001 3.3)
 temperatures=(288.15 303.15)
-humidities=(0.2 0.9)
+humidities=(0.3 0.9)
 radiations=(0.0 1000.0)
 
 # Create a master results directory outside the simulation loop (-p ensures that the directory is created if it doesn't exist)
@@ -21,6 +21,7 @@ for r in "${radiations[@]}"; do
                 export SWEEP_T=$t
                 export SWEEP_RH=$h
                 export SWEEP_RAD=$r
+                export SWEEP_UWALL=$(awk -v u="$u" 'BEGIN {printf "%.4f", 0.9 * u}')
 
                 FRACTIONS=($(python3 mass_fracs.py))
 

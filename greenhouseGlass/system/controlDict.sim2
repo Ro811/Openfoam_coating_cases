@@ -24,7 +24,7 @@ stopAt          endTime;
 
 endTime         20000;
 
-deltaT          1e-02;
+deltaT          2.5e-02;
 
 writeControl    adjustable;
 

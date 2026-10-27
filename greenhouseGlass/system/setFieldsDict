@@ -23,6 +23,7 @@ defaultFieldValues
     volScalarFieldValue PAR $SWEEP_YH2O
     volScalarFieldValue N2  $SWEEP_YN2
     volScalarFieldValue O2 $SWEEP_YO2
+    volVectorFieldValue U (0 0 $SWEEP_UWALL) 
 );
 
 regions
