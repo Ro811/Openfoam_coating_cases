@@ -4,8 +4,8 @@ cd "${0%/*}" || exit                                # Run from this directory
 
 set -e
 
-export SWEEP_T=288.15
-export SWEEP_RH=0.9
+export SWEEP_T=298.15
+export SWEEP_RH=0.10
 
 FRACTIONS=($(python3 mass_fracs.py))
 

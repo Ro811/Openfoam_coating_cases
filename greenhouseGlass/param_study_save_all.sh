@@ -1,9 +1,9 @@
 #!/bin/bash
 
 # Define parameter arrays
-velocities=(0.001 3.3)
-temperatures=(288.15 303.15)
-humidities=(0.3 0.9)
+velocities=(0.001)
+temperatures=(288.15)
+humidities=(0.3)
 radiations=(0.0 1000.0)
 
 # Create a master results directory outside the simulation loop (-p ensures that the directory is created if it doesn't exist)

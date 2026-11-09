@@ -78,7 +78,7 @@ functions
             const auto& mu = mesh().lookupObject<volScalarField>("muf");
             scalar min_mu = min(mu).value();
             Info << "Minimum viscosity : " << min_mu << endl;
-            if ( min_mu >= 4999 )
+            if ( min_mu >= 5 )
             {
                 Info << "Coating has consolidated, stopping the simulation." << endl;
 
@@ -87,7 +87,7 @@ functions
 
                 // 5. Throw a clean fatal error to safely kill the simulation across all MPI processes
                 FatalErrorInFunction
-                    << "Simulation stopped automatically because min(muf) = " << min_mu << " >= 4999"
+                    << "Simulation stopped automatically because min(muf) = " << min_mu << " >= 5"
                     << exit(FatalError);
             }
         #};
